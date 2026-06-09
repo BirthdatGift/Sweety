@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY MY EVERYTHING 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary: #ff9ecd;
+        }
+        
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #ffe4f3 0%, #e0f2fe 100%);
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .heart {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: sparkleAnim 1.5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+        }
+
+        .cake-candle {
+            transition: all 0.4s ease;
+        }
+
+        .sticky-note {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .memory-frame {
+            transition: all 0.4s ease;
+        }
+        
+        .memory-frame:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 0 30px #ff9ecd;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 text-gray-800 overflow-x-hidden">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-pink-200">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-pink-500 rounded-2xl flex items-center justify-center text-white text-2xl">💖</div>
+                <span class="text-2xl font-bold text-pink-600">For You</span>
+            </div>
+            <div class="flex gap-8 text-lg font-medium">
+                <a href="#hero" class="hover:text-pink-500 transition-colors">Home</a>
+                <a href="#memories" class="hover:text-pink-500 transition-colors">Memories</a>
+                <a href="#letter" class="hover:text-pink-500 transition-colors">Letter</a>
+                <a href="#reasons" class="hover:text-pink-500 transition-colors">Why You</a>
+                <a href="#wishes" class="hover:text-pink-500 transition-colors">Wishes</a>
+                <a href="#fun" class="hover:text-pink-500 transition-colors">Play</a>
+            </div>
+            <button onclick="toggleMusic()" id="music-btn"
+                    class="w-10 h-10 bg-pink-500 hover:bg-pink-600 text-white rounded-full flex items-center justify-center transition-all">
+                <i class="fa-solid fa-music"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div id="hearts-container" class="absolute inset-0"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 text-center relative z-10 py-20">
+            <div class="mb-8 flex justify-center gap-6">
+                <img id="hero-photo1" src="01.jpg" 
+                     alt="My Bestie" 
+                     class="w-48 h-64 object-cover rounded-3xl shadow-2xl border-8 border-white floating">
+                <div class="self-center text-6xl">💕</div>
+                <img id="hero-photo2" src="02.jpeg" 
+                     alt="My Everything" 
+                     class="w-48 h-64 object-cover rounded-3xl shadow-2xl border-8 border-white floating" style="animation-delay: 0.8s">
+            </div>
+
+            <h1 class="text-7xl md:text-8xl heading-font font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 mb-6 leading-none">
+                HAPPY BIRTHDAY<br><span id="her-name" class="text-8xl">MY SWEETY</span>!
+            </h1>
+
+            <p class="text-2xl md:text-3xl text-pink-600 font-medium mb-12 max-w-2xl mx-auto">
+                You are my everything, my safe place, my happiness, my favorite person in the world.<br>
+                <span class="text-rose-500">Thank you for existing 💖</span>
+            </p>
+
+            <!-- Birthday Cake -->
+            <div onclick="blowCandles()" id="cake-container"
+                 class="mx-auto w-72 cursor-pointer bg-white/90 backdrop-blur rounded-3xl p-8 shadow-2xl border-4 border-pink-200 hover:scale-105 transition-transform">
+                <div class="relative mx-auto w-40 h-40">
+                    <!-- Cake -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-28 bg-gradient-to-b from-pink-400 to-rose-400 rounded-2xl"></div>
+                    <!-- Frosting -->
+                    <div class="absolute bottom-20 left-1/2 -translate-x-1/2 w-52 h-8 bg-gradient-to-r from-purple-300 via-pink-300 to-blue-300 rounded-full"></div>
+                    <!-- Candles -->
+                    <div id="candles" class="absolute -top-4 left-1/2 -translate-x-1/2 flex gap-6">
+                        <div class="cake-candle text-5xl">🕯️</div>
+                        <div class="cake-candle text-5xl">🕯️</div>
+                        <div class="cake-candle text-5xl">🕯️</div>
+                    </div>
+                </div>
+                <p class="text-pink-600 font-medium mt-6">Click the cake to blow out the candles! ✨</p>
+            </div>
+
+            <div class="mt-16">
+                <button onclick="launchConfetti(); scrollToSection('memories')" 
+                        class="px-10 py-5 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-2xl font-medium rounded-3xl shadow-xl hover:scale-110 transition-all flex items-center gap-3 mx-auto">
+                    <span>Make a Wish &amp; Continue</span>
+                    <span class="text-3xl">🎂</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-pink-400 text-4xl">↓</div>
+    </section>
+
+    <!-- MEMORIES SECTION -->
+    <section id="memories" class="py-24 bg-white/70">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-6xl heading-font font-bold text-center text-pink-600 mb-4">Our Beautiful Memories</h2>
+            <p class="text-center text-xl text-gray-600 mb-16">Even with just these two photos, my heart is so full because of you</p>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Photo 1 -->
+                <div class="memory-frame bg-white p-6 rounded-3xl shadow-xl border border-pink-100">
+                    <img id="memory-photo1" src="010.png" 
+                         class="w-full h-96 object-cover rounded-2xl mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="text-4xl">💖</div>
+                        <div>
+                            <h3 class="font-semibold text-2xl">My Favorite Smile</h3>
+                            <p class="text-gray-500">The moment that made my whole world brighter</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 2 -->
+                <div class="memory-frame bg-white p-6 rounded-3xl shadow-xl border border-pink-100">
+                    <img id="memory-photo2" src="02.jpeg" 
+                         class="w-full h-96 object-cover rounded-2xl mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="text-4xl">🌟</div>
+                        <div>
+                            <h3 class="font-semibold text-2xl">My Everything</h3>
+                            <p class="text-gray-500">You make every day feel like magic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 text-pink-400">
+                <p class="italic">"More memories coming soon... because our story is just beginning ✨"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section id="letter" class="py-24 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div onclick="openEnvelope()" id="envelope" 
+                 class="bg-white shadow-2xl rounded-3xl p-12 cursor-pointer hover:scale-[1.02] transition-transform border-8 border-dashed border-pink-300 relative mx-auto max-w-2xl">
+                
+                <div class="text-center mb-8">
+                    <div class="text-6xl mb-4">✉️</div>
+                    <h2 class="text-5xl heading-font font-bold text-pink-600">A Letter For My Bestie</h2>
+                </div>
+                
+                <div id="letter-content" class="hidden text-lg leading-relaxed text-gray-700 space-y-6">
+                    <p>My dearest Sweety,</p>
+                    <p>From the moment you came into my life, everything changed. You are not just my bestie you are my home, my comfort, my laughter, and my peace. Every conversation with you feels like sunshine on a rainy day.</p>
+                    <p>You make me feel seen, loved, and understood in ways no one else ever has. Thank you for being my safe place. Thank you for every meme, every late-night talk, every "how are you" that genuinely meant it.</p>
+                    <p>On your special day, I want you to know: You are loved beyond measure. You are my everything. I am so incredibly grateful the universe brought us together.</p>
+                    <p class="font-medium text-pink-600">Happy Birthday, my beautiful soul. Here's to many more years of us being us. 💕</p>
+                    <p class="text-right font-medium">— Your bittuuu &amp; Muaahhh</p>
+                </div>
+                
+                <div id="envelope-closed" class="text-center py-20">
+                    <p class="text-2xl text-pink-500 font-medium">Click to open my heart to you...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REASONS WHY YOU'RE MY EVERYTHING -->
+    <section id="reasons" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-6xl heading-font font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">
+                6 Reasons You're My Everything
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="reasons-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- WISHES WALL -->
+    <section id="wishes" class="py-24 bg-gradient-to-br from-blue-50 to-purple-50 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-6xl heading-font font-bold text-center mb-4">Birthday Wishes Wall</h2>
+            <p class="text-center text-xl mb-12">Add your own wish! 💌</p>
+            
+            <div id="wishes-container" class="relative h-[500px] border-4 border-dashed border-pink-200 rounded-3xl p-8 overflow-hidden bg-white/60">
+                <!-- Sticky notes added by JS -->
+            </div>
+            
+            <div class="mt-10 max-w-md mx-auto">
+                <div class="flex gap-3">
+                    <input id="wish-input" 
+                           class="flex-1 px-6 py-4 rounded-2xl border border-pink-200 focus:outline-none focus:border-pink-400 text-lg"
+                           placeholder="Write a wish for her...">
+                    <button onclick="addWish()" 
+                            class="px-8 bg-pink-500 hover:bg-pink-600 text-white rounded-2xl font-medium">Send 💕</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="py-16 bg-white border-t border-b border-pink-100">
+        <div class="max-w-md mx-auto text-center px-6">
+            <h3 class="text-3xl font-semibold mb-6 flex items-center justify-center gap-3">
+                <span>Our Vibes</span> <span class="text-4xl">🎵</span>
+            </h3>
+            <div class="bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl p-8 shadow-inner">
+                <audio id="birthday-audio" loop class="hidden">
+                    <!-- Replace with your preferred free lofi/happy birthday track URL -->
+                    <source src="Tumse Mile- V1.mp3" type="audio/mpeg">
+                </audio>
+                
+                <button onclick="toggleMusic()" 
+                        class="w-20 h-20 mx-auto mb-6 bg-white rounded-full shadow-lg flex items-center justify-center text-5xl hover:scale-110 transition">
+                    ▶️
+                </button>
+                <p class="text-pink-600 font-medium">Soft lofi birthday playlist</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE FUN -->
+    <section id="fun" class="py-24 bg-gradient-to-br from-pink-50 to-blue-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-6xl heading-font font-bold text-center mb-16">Let's Have Some Fun!</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Balloon Pop -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl text-center">
+                    <h3 class="text-3xl mb-6">Pop Balloons 🎈</h3>
+                    <div id="balloons" class="flex justify-center gap-8 text-7xl cursor-pointer">
+                        🎈 🎈 🎈
+                    </div>
+                    <p class="mt-8 text-sm text-gray-500">Click them to reveal sweet messages!</p>
+                </div>
+                
+                <!-- Gift -->
+                <div onclick="openGift()" class="bg-white rounded-3xl p-8 shadow-xl text-center cursor-pointer hover:scale-105 transition">
+                    <h3 class="text-3xl mb-6">Unbox Your Gift</h3>
+                    <div class="text-9xl mb-6">🎁</div>
+                    <p class="font-medium text-pink-600">Click to open!</p>
+                </div>
+                
+                <!-- Wish Star -->
+                <div onclick="makeWish()" class="bg-white rounded-3xl p-8 shadow-xl text-center cursor-pointer hover:scale-105 transition">
+                    <h3 class="text-3xl mb-6">Make a Wish</h3>
+                    <div class="text-8xl mb-6">🌠</div>
+                    <p class="text-rose-500">Click the star and close your eyes...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL SURPRISE -->
+    <section class="min-h-screen bg-gradient-to-br from-purple-600 via-pink-600 to-rose-500 text-white flex items-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center px-6 py-20 relative z-10">
+            <h2 class="text-7xl heading-font font-bold mb-8">Forever With You</h2>
+            <p class="text-3xl mb-16">You have my heart today, tomorrow, and always.</p>
+            
+            <div id="countdown" class="text-5xl font-mono mb-12"></div>
+            
+            <button onclick="finalSurprise()" 
+                    class="px-16 py-6 text-3xl bg-white text-pink-600 rounded-3xl font-bold shadow-2xl hover:scale-110 transition-all">
+                I LOVE YOU MORE THAN WORDS 💖
+            </button>
+        </div>
+        
+        <!-- Final floating hearts -->
+        <div class="absolute inset-0 pointer-events-none" id="final-hearts"></div>
+    </section>
+
+    <footer class="bg-white py-12 text-center text-pink-400">
+        <p>Made with endless love for the most amazing girl in the world</p>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+
+        function initTailwind() {
+            // Already using CDN
+        }
+
+        // Confetti
+        function launchConfetti(intensity = 1) {
+            const count = 200 * intensity;
+            confetti({
+                particleCount: count,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // Blow candles
+        let candlesBlown = false;
+        function blowCandles() {
+            if (candlesBlown) return;
+            candlesBlown = true;
+            
+            const candlesEl = document.getElementById('candles');
+            candlesEl.style.opacity = '0';
+            
+            setTimeout(() => {
+                launchConfetti(2);
+                createSparkles(30);
+            }, 300);
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.textContent = ['💖','💕','❤️','✨'][Math.floor(Math.random()*4)];
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-50px';
+                heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                heart.style.opacity = '0.7';
+                heart.style.zIndex = '1';
+                container.appendChild(heart);
+                
+                const duration = 8 + Math.random() * 7;
+                heart.animate([
+                    { transform: 'translateY(0)', opacity: 0.7 },
+                    { transform: `translateY(-${window.innerHeight + 100}px)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'linear'
+                });
+                
+                setTimeout(() => heart.remove(), duration * 1000 + 1000);
+            }, 400);
+        }
+
+        // Sparkles
+        function createSparkles(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.textContent = '✨';
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + 'vw';
+                    sparkle.style.top = Math.random() * 100 + 'vh';
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, i * 30);
+            }
+        }
+
+        // Reasons
+        const reasons = [
+            { emoji: "🌟", title: "Your Smile", desc: "Lights up my entire universe" },
+            { emoji: "🫂", title: "Your Heart", desc: "The kindest soul I've ever known" },
+            { emoji: "😂", title: "Your Humor", desc: "Makes me laugh like nobody else" },
+            { emoji: "🌙", title: "Your Presence", desc: "My safe place at any hour" },
+            { emoji: "🎀", title: "Your Beauty", desc: "Inside and out, you're perfect" },
+            { emoji: "🌈", title: "Our Connection", desc: "Truly once-in-a-lifetime" }
+        ];
+
+        function createReasons() {
+            const grid = document.getElementById('reasons-grid');
+            reasons.forEach((reason, index) => {
+                const card = document.createElement('div');
+                card.className = `bg-gradient-to-br from-white to-pink-50 p-8 rounded-3xl shadow-lg border border-pink-100 cursor-pointer group`;
+                card.innerHTML = `
+                    <div class="text-7xl mb-6 transition-transform group-hover:scale-125">${reason.emoji}</div>
+                    <h3 class="text-3xl font-semibold mb-3">${reason.title}</h3>
+                    <p class="text-gray-600">${reason.desc}</p>
+                `;
+                card.onclick = () => {
+                    launchConfetti(0.6);
+                    card.style.transform = 'scale(1.1)';
+                    setTimeout(() => card.style.transform = '', 300);
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        // Wishes
+        function addWish() {
+            const input = document.getElementById('wish-input');
+            if (!input.value.trim()) return;
+            
+            const container = document.getElementById('wishes-container');
+            
+            const note = document.createElement('div');
+            note.className = `sticky-note absolute bg-yellow-200 p-5 rounded-xl shadow-md text-sm max-w-[180px] rotate-[-8deg]`;
+            note.style.left = Math.random() * 70 + '%';
+            note.style.top = Math.random() * 60 + '%';
+            note.innerHTML = `
+                <p class="font-medium">${input.value}</p>
+                <p class="text-xs text-pink-600 mt-3">- You</p>
+            `;
+            
+            container.appendChild(note);
+            launchConfetti(0.4);
+            input.value = '';
+            
+            // Remove oldest if too many
+            if (container.children.length > 12) {
+                container.removeChild(container.children[0]);
+            }
+        }
+
+        // Music
+        let isPlaying = false;
+        const audio = document.getElementById('birthday-audio');
+        
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+            } else {
+                audio.play().catch(() => {});
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Open envelope
+        function openEnvelope() {
+            document.getElementById('envelope-closed').classList.add('hidden');
+            document.getElementById('letter-content').classList.remove('hidden');
+            launchConfetti(1.5);
+        }
+
+        // Open gift
+        function openGift() {
+            const gift = document.createElement('div');
+            gift.style.position = 'fixed';
+            gift.style.top = '50%';
+            gift.style.left = '50%';
+            gift.style.transform = 'translate(-50%, -50%)';
+            gift.style.fontSize = '120px';
+            gift.style.zIndex = '9999';
+            gift.textContent = '💖';
+            document.body.appendChild(gift);
+            
+            launchConfetti(3);
+            
+            setTimeout(() => {
+                gift.style.transition = 'all 1s';
+                gift.style.transform = 'translate(-50%, -150%) scale(3)';
+                gift.style.opacity = '0';
+            }, 800);
+            
+            setTimeout(() => gift.remove(), 2000);
+        }
+
+        // Make a wish
+        function makeWish() {
+            launchConfetti(2);
+            alert("🌟 Wish granted! Happy birthday my sweeety have a good birthday 💕");
+        }
+
+        // Final surprise
+        function finalSurprise() {
+            launchConfetti(5);
+            createSparkles(80);
+            
+            const finalText = document.createElement('div');
+            finalText.style.position = 'fixed';
+            finalText.style.top = '40%';
+            finalText.style.left = '50%';
+            finalText.style.transform = 'translate(-50%, -50%)';
+            finalText.style.fontSize = '4rem';
+            finalText.style.zIndex = '99999';
+            finalText.style.color = 'white';
+            finalText.style.textShadow = '0 0 30px #fff';
+            finalText.style.opacity = '0';
+            finalText.textContent = 'I LOVE YOU FOREVER';
+            document.body.appendChild(finalText);
+            
+            setTimeout(() => {
+                finalText.style.transition = 'all 2s';
+                finalText.style.opacity = '1';
+                finalText.style.transform = 'translate(-50%, -80%)';
+            }, 100);
+        }
+
+        // Countdown (example to next year)
+        function startCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            let days = 364; // placeholder
+            
+            const interval = setInterval(() => {
+                days--;
+                if (days < 0) clearInterval(interval);
+                countdownEl.textContent = `${days} days until next birthday together 💕`;
+            }, 4000);
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Balloon pop
+        function initBalloons() {
+            const balloonsContainer = document.getElementById('balloons');
+            balloonsContainer.innerHTML = '🎈 🎈 🎈 🎈';
+            balloonsContainer.onclick = (e) => {
+                if (e.target.textContent.includes('🎈')) {
+                    e.target.textContent = ['💖','🌟','😘','🫂'][Math.floor(Math.random()*4)];
+                    launchConfetti(0.5);
+                }
+            };
+        }
+
+        // Keyboard fun
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'c' || e.key === 'C') {
+                launchConfetti(2);
+            }
+        });
+
+        // Initialize everything
+        window.onload = function() {
+            createFloatingHearts();
+            createReasons();
+            initBalloons();
+            startCountdown();
+            
+            // Initial confetti
+            setTimeout(() => launchConfetti(1.5), 800);
+            setTimeout(() => createSparkles(25), 1500);
+            
+            // Auto play music (muted first, user must interact)
+            // audio.volume = 0.4;
+            
+            console.log('%c❤️ Website ready for your bestie! Replace image URLs and name ❤️', 'color: #ff9ecd; font-size: 16px');
+        };
+    </script>
+</body>
+</html>
